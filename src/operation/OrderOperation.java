@@ -20,7 +20,7 @@ import model.User;
 /** Stores customer orders and produces order and consumption reports. */
 public final class OrderOperation {
     private static final OrderOperation INSTANCE = new OrderOperation();
-    private static final String ORDER_FILE = "data/orders.txt";
+    private static final String ORDER_FILE = "data/order.txt";
     private static final int ID_COUNT = 100_000;
     private static final Random RANDOM = new Random();
 

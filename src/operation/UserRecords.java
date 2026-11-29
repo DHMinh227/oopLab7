@@ -11,7 +11,7 @@ import model.User;
  * the existing section 2.6 UserOperation API.
  */
 final class UserRecords {
-    private static final String USER_FILE = "data/users.txt";
+    private static final String USER_FILE = "data/user.txt";
 
     private UserRecords() {}
 

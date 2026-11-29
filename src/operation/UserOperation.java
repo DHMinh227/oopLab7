@@ -14,7 +14,7 @@ import model.User;
  */
 public class UserOperation {
     private static final UserOperation INSTANCE = new UserOperation();
-    private static final String USER_FILE = "data/users.txt";
+    private static final String USER_FILE = "data/user.txt";
     private static final String PASSWORD_FILLER =
             "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private static final Random RANDOM = new Random();

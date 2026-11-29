@@ -14,7 +14,7 @@ import model.Product;
 /** Reads and updates the product catalog and produces product reports. */
 public final class ProductOperation {
     private static final ProductOperation INSTANCE = new ProductOperation();
-    private static final String PRODUCT_FILE = "data/products.txt";
+    private static final String PRODUCT_FILE = "data/product.txt";
     private static final String SOURCE_DIRECTORY = "data/product_data";
     private static final List<String> PRODUCT_FIELDS = List.of("pro_id", "pro_model", "pro_category",
             "pro_name", "pro_current_price", "pro_raw_price", "pro_discount", "pro_likes_count");
