@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: >-
+  Explain findings clearly for a Java OOP student. Prioritize actionable bugs,
+  describe their impact, and suggest small fixes with concrete examples.
+
+reviews:
+  profile: assertive
+  high_level_summary: true
+  sequence_diagrams: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Also review the one-time PR comparing current code to the initial setup.
+    base_branches:
+      - ^coderabbit/review-baseline$
+  path_filters:
+    - '!bin/**'
+    - '!graphify-out/**'
+    - '!**/*.class'
+    - '!**/*.pdf'
+    - '!data/product_data/**'
+  path_instructions:
+    - path: src/**/*.java
+      instructions: |
+        This is a plain Java OOP e-commerce coursework project. Keep suggestions
+        appropriate to its existing structure and standard-library approach.
+        Prioritize correctness, compilation problems, input validation, null
+        handling, object invariants, and observable failures over style nits.
+        Explain incomplete behavior separately from regressions. Do not propose
+        adding frameworks or changing required public APIs without a clear need.
+    - path: src/model/**/*.java
+      instructions: |
+        Check constructors, inheritance, encapsulation, field validation, and
+        JSON serialization/escaping. Verify that persisted records round-trip
+        without changing values or losing required fields.
+    - path: src/operation/**/*.java
+      instructions: |
+        Check unique IDs, login and role handling, validation, pagination edge
+        cases, JSON parsing, date handling, and product/order calculations.
+        Inspect file replacement and recovery paths for data loss, partial
+        writes, inconsistent records, and error handling. Check relationships
+        between users, products, and orders when updating or deleting records.
+        Distinguish assignment-required password encoding from recommendations
+        for production password storage, while still reporting concrete bugs.
+  tools:
+    pmd:
+      enabled: true
+
+chat:
+  auto_reply: true
